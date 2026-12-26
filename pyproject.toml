@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "sf-smarthardwareguard"
+version = "0.1.0"
+description = "Layer 0 attestation authority: verify TPM/SEV/measured-boot, issue short-lived tokens, emit offline-verifiable in-toto evidence mapped to NIST/ISO/OWASP/TORK controls."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+authors = [{ name = "SmartTasks Lab" }]
+keywords = ["smart","iaiso","attestation","layer0","tpm","sev-snp","in-toto","slsa","compliance","sbom"]
+dependencies = []
+[project.optional-dependencies]
+governor = ["iaiso>=0.4.1"]
+[project.urls]
+Homepage = "https://smarttasks.cloud"
+Standard = "https://iaiso.org"
+Repository = "https://github.com/SmartTasksOrg/sf-smarthardwareguard"
+[project.scripts]
+sf-smarthardwareguard = "sf_smarthardwareguard.cli:main"
+[tool.setuptools.packages.find]
+where = ["src"]
+[tool.setuptools.package-data]
+sf_smarthardwareguard = ["data/*.json"]

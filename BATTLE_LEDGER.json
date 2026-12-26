@@ -1,0 +1,153 @@
+{
+  "events": [
+    {
+      "seq": 0,
+      "ts": 0,
+      "kind": "battle_open",
+      "correlation_id": "sf-smarthardwareguard",
+      "data": {
+        "composer": "single-model composer (sandbox)",
+        "mode": "deterministic/not-private-stack",
+        "gate": "real pytest harness + chaos fuzz + real iaiso-governor"
+      },
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "sig": "07778e221308188487d44844098a2c1293f7279c954809b347691661ccaa38b6",
+      "hash": "8e046b2c39986d8e6d54e7d69870d8a631a8cb3f22183048acf414a141bdf339"
+    },
+    {
+      "seq": 1,
+      "ts": 0,
+      "kind": "finding_fixed",
+      "correlation_id": "round1",
+      "data": {
+        "code": "SF-HWG-SEC-01",
+        "title": "known-good reference set not authenticated",
+        "fail_before": "a poisoned known-good list was accepted",
+        "fix": "operator-signed reference, verified at init"
+      },
+      "prev_hash": "8e046b2c39986d8e6d54e7d69870d8a631a8cb3f22183048acf414a141bdf339",
+      "sig": "eb3bde8ae8577611987b285ae7845ab076eb72091a9fc3bd1a175cc1834a6a5b",
+      "hash": "669ca5bd5e635bd86d351bbdd2d7c9258a8fcbf0c0c101552094d9dd96fa3bf8"
+    },
+    {
+      "seq": 2,
+      "ts": 0,
+      "kind": "finding_fixed",
+      "correlation_id": "round1",
+      "data": {
+        "code": "SF-HWG-SEC-02",
+        "title": "challenge nonces never expire",
+        "fail_before": "unbounded replay window + memory growth",
+        "fix": "challenge TTL; prune issued+consumed"
+      },
+      "prev_hash": "669ca5bd5e635bd86d351bbdd2d7c9258a8fcbf0c0c101552094d9dd96fa3bf8",
+      "sig": "391e0cca4d3de5bfb5a13d304c83cc10e9c54a9d1985372d31470c1dee3981ec",
+      "hash": "d036db674dca5fbc44cb0e97b303c663f44c195d43c43690d007b3653d483547"
+    },
+    {
+      "seq": 3,
+      "ts": 0,
+      "kind": "finding_fixed",
+      "correlation_id": "round1",
+      "data": {
+        "code": "SF-HWG-SEC-03",
+        "title": "unavailable backend raised instead of fail-closed",
+        "fail_before": "tpm/sev quote crashed verify",
+        "fix": "catch -> deny 'backend_unavailable'"
+      },
+      "prev_hash": "d036db674dca5fbc44cb0e97b303c663f44c195d43c43690d007b3653d483547",
+      "sig": "660c06f84e78993fe4e2502bd0c83bd82ef05da5e99b4a295807e93192b72d74",
+      "hash": "d1c532490e22db603ff95641af24a0532bdf007b4a3f016209ba2bdb589c7038"
+    },
+    {
+      "seq": 4,
+      "ts": 0,
+      "kind": "finding_fixed",
+      "correlation_id": "round1",
+      "data": {
+        "code": "SF-HWG-PRIV-04",
+        "title": "commitment not blinded (dictionary-attackable)",
+        "fail_before": "same measurement+principal -> same commitment",
+        "fix": "per-verification salt, recorded in evidence"
+      },
+      "prev_hash": "d1c532490e22db603ff95641af24a0532bdf007b4a3f016209ba2bdb589c7038",
+      "sig": "e1f3f54afef843139a3c6ebb458f6715033c21f40cd2635addf60cba880c7d72",
+      "hash": "7eec7d3c6739199fcbf1412bcbc4b3c326c4d47e1b3564ad6303260f1e285d5b"
+    },
+    {
+      "seq": 5,
+      "ts": 0,
+      "kind": "round_result",
+      "correlation_id": "round1",
+      "data": {
+        "tests_before": 15,
+        "tests_after": 19,
+        "all_pass": true
+      },
+      "prev_hash": "7eec7d3c6739199fcbf1412bcbc4b3c326c4d47e1b3564ad6303260f1e285d5b",
+      "sig": "dd0d3192638a631e54e4b7b5f80c45d42ed3dcb57183974d6b388df96c4a93d4",
+      "hash": "f4718d8401e32b97b50f6fa02077a1598598a7430071761d0d505b20208c33e1"
+    },
+    {
+      "seq": 6,
+      "ts": 0,
+      "kind": "gate",
+      "correlation_id": "chaos",
+      "data": {
+        "fuzz_iterations": 600,
+        "invariant": "no token ever issued for a forged/replayed/unknown/rogue quote",
+        "held": true
+      },
+      "prev_hash": "f4718d8401e32b97b50f6fa02077a1598598a7430071761d0d505b20208c33e1",
+      "sig": "1db0dc4734d0192a7887adb05618e04f6f40826ef00592aad2e44e00c126b8f1",
+      "hash": "1219268aa585808992f4c6df827e427a3d2a25f5148473e2335ac6cc984bce9d"
+    },
+    {
+      "seq": 7,
+      "ts": 0,
+      "kind": "gate",
+      "correlation_id": "governor_live",
+      "data": {
+        "valid_attestation": "GRANTED",
+        "forged": "DENIED (fail-closed)"
+      },
+      "prev_hash": "1219268aa585808992f4c6df827e427a3d2a25f5148473e2335ac6cc984bce9d",
+      "sig": "b1a23886ab649e5ca1f8d7b490be12e56f4297dba19e1f952ab9ff591a7959e4",
+      "hash": "f21b47e1d80997a0bb91b4c5a0a5406fcb34684e85cc048ef022fa0aabf1bfae"
+    },
+    {
+      "seq": 8,
+      "ts": 0,
+      "kind": "gate",
+      "correlation_id": "evidence",
+      "data": {
+        "format": "in-toto/SLSA",
+        "offline_verifiable": true,
+        "frameworks": [
+          "NIST-800-53",
+          "ISO-27001",
+          "OWASP-ASVS",
+          "TORK"
+        ],
+        "coverage_rule": "mapped AND tested only"
+      },
+      "prev_hash": "f21b47e1d80997a0bb91b4c5a0a5406fcb34684e85cc048ef022fa0aabf1bfae",
+      "sig": "1f55636064ebcbc2781af9dbabdd82414a328ca3fd99c2ac09eb2e12d9deebfb",
+      "hash": "850868f81d183a7cd801be03305272018cfca1a1bb749839853662281443ea41"
+    },
+    {
+      "seq": 9,
+      "ts": 0,
+      "kind": "battle_close",
+      "correlation_id": "sf-smarthardwareguard",
+      "data": {
+        "verdict": "hardened prototype: 19/19 tests + chaos, governor-validated, offline-verifiable evidence",
+        "NOT": "private-stack certification (stack+model backend absent)"
+      },
+      "prev_hash": "850868f81d183a7cd801be03305272018cfca1a1bb749839853662281443ea41",
+      "sig": "8341eff0864445a3b53ffe380b488d92e9b3e3764d0f5d374512357fc65e6adf",
+      "hash": "b171b8d051ec705f033b991c8e66d0f5643b341c8473d5fc63a8b96c8bb95444"
+    }
+  ],
+  "verify": true
+}

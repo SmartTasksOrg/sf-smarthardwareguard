@@ -1,0 +1,3 @@
+{ "family":"Smart*","tool":"SmartHardwareGuard","version":"0.1.0","iaiso_section":"Layer 0 - Hardware Anchor",
+  "share_mode":"public","cross_promote":["IAIso-Layer0-Governor","sf-smartfallback","SmartSeal","SmartStandard"],
+  "links":{"iaiso":"https://iaiso.org","cloud":"https://smarttasks.cloud"} }
