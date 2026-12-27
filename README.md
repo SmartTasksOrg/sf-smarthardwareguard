@@ -1,53 +1,62 @@
-# sf-smarthardwareguard
+# sf-smarthardwareguard — hardware attestation & short-lived tokens for AI agents
 
-**Attest the hardware an agent runs on, then issue short-lived tokens — a rogue agent and a real one look identical until you check the silicon.**
+**Attest the machine an agent runs on, issue short-lived tokens, and revoke instantly — because a rogue agent and a real one look identical until you check the silicon.**
 
 ```
 pip install sf-smarthardwareguard      # one command · imports out of the box
 ```
 
-Part of the **IAIso** family: proof of *what is actually running*, not what it claims to be.
+Keywords: AI agent attestation · non-human identity · short-lived credentials · TPM / SEV / measured boot · rogue agent detection · agent impersonation · zero-trust workload identity · credential revocation · OWASP ASI10.
 
 ---
 
-## ⚠️  1 · The problem you already have
+## 🔎 Symptoms you may be seeing
 
-An agent presents a token and says "I'm the trusted one." A rogue copy presents the same shape of token. Software can't tell them apart — the difference is in the boot measurement, the TPM/SEV quote, the hardware root of trust, and nothing in your stack is reading it.
+- You **can't tell a real agent from an impostor** — both present the same kind of token.
+- Agent **credentials are long-lived** and keep working long after they should.
+- You **suspected an agent was compromised but couldn't cut it off**.
+- You **can't prove which machine** actually ran a workload.
+- **Non-human identity is sprawling** and nothing ties a credential to the real runtime.
+
+## 👥 Who this is for
+
+IAM / workload-identity teams · platform security and zero-trust · anyone running agents on shared or untrusted hosts who needs provable provenance.
+
+## ⚠️  The problem
+
+An agent presents a token: "I'm the trusted one." A rogue copy presents the same shape of token. Software can't tell them apart — the difference is in the boot measurement and the hardware root of trust, and nothing is reading it.
 
 ```
-  agent A (real)  ──▶ token "trust me"  ──▶ ✓ ?
-  agent B (rogue) ──▶ token "trust me"  ──▶ ✓ ?   ← identical to software
+  agent A (real)  ──▶ token "trust me" ──▶ ✓ ?
+  agent B (rogue) ──▶ token "trust me" ──▶ ✓ ?   ← identical to software
 ```
 
-## 🔥  2 · The risk — named, not vague
+## 🔥  The risk
 
-| if this happens … | standard it maps to | un-attested |
+| if this happens … | standard | un-attested |
 |---|---|:--:|
 | impostor / cloned agent | OWASP ASI10 Rogue Agents | ✕ trusted |
 | tampered runtime image | NIST SI-7 integrity | ✕ unseen |
 | stolen long-lived credential | NIST AC-12 session | ✕ replayable |
 | "prove it was that machine" | EU AI Act / ISO evidence | ✕ no proof |
 
-## ✅  3 · The solution — attest, then issue short-lived tokens
+## ✅  The solution — attest, then issue short-lived tokens
 
 ```
-  hardware ──▶ Quote ──▶ verify vs ReferenceSet ──▶ issue(ttl_s=…) ──▶ 🎫 short-lived token
+  hardware ──▶ Quote ──▶ verify vs ReferenceSet ──▶ issue(ttl_s=300) ──▶ 🎫 short-lived token
                                                                           │
-                          every call ──▶ verify_token(secret, token, now, revocations) ─┬─ ✓ valid
-                                                                                         └─ ✕ expired / revoked / wrong measurement
+                     every call ──▶ verify_token(secret, token, now, revocations) ─┬─ ✓ ok
+                                                                                     └─ ✕ expired / revoked / bad_signature
 ```
 
 ```python
 from sf_smarthardwareguard import issue, verify_token, RevocationList
 tok = issue(secret, principal="agent-7", measurement_commitment=commit,
-            backend="tpm", ref_version=1, now=t, ttl_s=300, jti="…")   # short-lived
+            backend="tpm", ref_version=1, now=t, ttl_s=300, jti="…")
 ok, reason = verify_token(secret, tok, now=t, revocations=RevocationList())
-# ok is False on expiry, revocation, or a measurement that doesn't match the reference set
 ```
 
-Multiple attestation backends (`BACKENDS`), signed evidence bundles (`sign_bundle` / `verify_bundle`), and a `coverage_report` — all **fail closed**.
-
-## 🔌  4 · Snaps into your stack
+## 🔌  Snaps into your stack
 
 | you have | the one line |
 |---|---|
@@ -55,19 +64,24 @@ Multiple attestation backends (`BACKENDS`), signed evidence bundles (`sign_bundl
 | known-good measurements | `ReferenceSet(...)` |
 | an agent needing a credential | `issue(secret, principal=…, ttl_s=300, …)` |
 | every downstream call | `verify_token(secret, tok, now, revocations)` |
-| a compromised principal | `RevocationList` |
-| an auditor | `verify_bundle(...)` · `coverage_report()` |
+| a compromised principal | `RevocationList().revoke(jti)` |
 
-Ships with language ports so non‑Python services verify the same token, byte‑for‑byte.
+Ships with language ports so non-Python services verify the same token, byte-for-byte.
+
+## ▶  Reproduce *your* symptom in 60 seconds
+
+```
+python -m pytest tests/test_symptoms.py -q
+python tests/test_symptoms.py
+```
 
 ## 🔬  Proof
 
 ```
  ✓ pip install sf-smarthardwareguard   imports out of the box
- ✓ real API                            HardwareGuard · Quote · issue · verify_token · ReferenceSet · RevocationList
  ✓ short-lived by default              ttl_s on every token; expiry + revocation checked on use
- ✓ fail-closed                         wrong measurement / expired / revoked → DENY
- ✓ cross-language                      conformance-vector ports verify identically outside Python
+ ✓ fail-closed                         expired / revoked / bad_signature → DENY
+ ✓ symptom tests pass                  real issue()/verify_token() on the exact failures above
 ```
 
-Satisfies OWASP ASI10 and NIST integrity controls as running code. Apache‑2.0.
+Satisfies OWASP ASI10 and NIST integrity controls as running code. Apache-2.0.
