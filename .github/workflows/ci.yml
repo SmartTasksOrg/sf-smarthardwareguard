@@ -3,10 +3,32 @@ on: [push, pull_request]
 jobs:
   test:
     runs-on: ubuntu-latest
-    strategy: { matrix: { python: ["3.10","3.11","3.12"] } }
+    strategy:
+      fail-fast: false
+      matrix: { python: ["3.10","3.11","3.12","3.13"] }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "${{ matrix.python }}" }
       - run: PYTHONPATH=src python -m pytest tests/ -q
       - run: PYTHONPATH=src python -m sf_smarthardwareguard selftest
+
+  ports:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "20" }
+      - uses: actions/setup-go@v5
+        with: { go-version: "1.21", cache: false }
+      - uses: actions/setup-java@v4
+        with: { distribution: "temurin", java-version: "17" }
+      - uses: ruby/setup-ruby@v1
+        with: { ruby-version: "3.3" }
+      - name: php
+        run: sudo apt-get update && sudo apt-get install -y php-cli
+      # gcc, g++ and rustc are preinstalled on ubuntu-latest (embedded SHA-256, no deps)
+      - name: run all ports against the reference vectors
+        run: bash ports/run.sh

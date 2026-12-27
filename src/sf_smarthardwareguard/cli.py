@@ -52,8 +52,8 @@ def demo():
 def main(argv=None):
     argv = argv if argv is not None else sys.argv[1:]
     c = argv[0] if argv else "selftest"
-    if c == "version": print(f"sf-smarthardwareguard {__version__}"); return 0
-    if c == "demo": return demo()
+    if c in ("version", "--version"): print(f"sf-smarthardwareguard {__version__}"); return 0
+    if c in ("demo", "--demo"): return demo()
     return selftest()
 
 if __name__ == "__main__":

@@ -1,3 +1,7 @@
 { "family":"Smart*","tool":"SmartHardwareGuard","version":"0.1.0","iaiso_section":"Layer 0 - Hardware Anchor",
-  "share_mode":"public","cross_promote":["IAIso-Layer0-Governor","sf-smartfallback","SmartSeal","SmartStandard"],
+  "share_mode":"public","reference_language":"python",
+  "ports":["node","go","java","php","ruby","c","cpp","rust"],
+  "conformance":"ports/conformance/vectors.tsv",
+  "interop_surfaces":["sha256","hmac_sha256","blinded_commitment","attestation_verdict"],
+  "cross_promote":["IAIso-Layer0-Governor","sf-smartfallback","SmartSeal","SmartStandard"],
   "links":{"iaiso":"https://iaiso.org","cloud":"https://smarttasks.cloud"} }
