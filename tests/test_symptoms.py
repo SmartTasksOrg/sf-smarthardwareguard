@@ -63,7 +63,8 @@ if __name__ == "__main__":
     print("\n[3] 'A real agent and an impostor look identical to our software.'")
     print(f"    WITH hardwareguard: token not signed by the real root -> (False, {r3!r})  -> impostor rejected")
     print("\nEdit ttl_s / measurement_commitment to match your own attestation and re-run.")
-    print("ALL SYMPTOMS CONTAINED")
+    print("ALL CHECKS PASSED - demonstrated on these example inputs.")
+    print("(The control fired on these cases; engineering validity, not a field-efficacy claim.)")
 
 # --- pytest entry points (assertions live in the check_* functions above) ---
 def test_symptom_credential_never_expires():

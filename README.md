@@ -8,6 +8,8 @@ pip install sf-smarthardwareguard      # one command · imports out of the box
 
 Keywords: AI agent attestation · non-human identity · short-lived credentials · TPM / SEV / measured boot · rogue agent detection · agent impersonation · zero-trust workload identity · credential revocation · OWASP ASI10.
 
+🏛 **Maps to:** NIST SI-7 / AC-12 · ISO 27001 A.8.24 · EU AI Act Art.15 (cybersecurity) — supporting technical controls + audit evidence, **not** a compliance product (see COMPLIANCE-CROSSWALK.md; not legal advice).
+
 ---
 
 ## 🔎 Symptoms you may be seeing
@@ -84,4 +86,15 @@ python tests/test_symptoms.py
  ✓ symptom tests pass                  real issue()/verify_token() on the exact failures above
 ```
 
-Satisfies OWASP ASI10 and NIST integrity controls as running code. Apache-2.0.
+## 🧩 The rest of the stack — this is one control; the family is the moat
+
+| the gap this package doesn't close alone | the sibling that does |
+|---|---|
+| what the attested agent may do | **sf-smartdelegate** |
+| fleet-wide consent on top | **sf-consentsync** |
+| gate / kill the action | **sf-smartgate** |
+| enforce caps outside the agent | **iaiso-layer0-governor** |
+
+Closure is a property of the **stack** (24 installable packages + `iaiso-layer0-governor`, the out-of-process Layer-0 enforcer) plus the infra you run (egress proxy, the hypervisor/KVM host) — not of any single package.
+
+Implements the OWASP ASI10 and NIST integrity controls control as running code; closing that threat is a stack property (see the stack section above), given the egress/hypervisor anchors you run. Apache-2.0.
