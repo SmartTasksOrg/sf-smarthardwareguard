@@ -14,6 +14,8 @@ dependencies = []
 [project.optional-dependencies]
 governor = ["iaiso>=0.4.1"]
 [project.urls]
+Funding = "https://smarttasks.cloud/open-source"
+"HITL merch" = "https://smarttasks.cloud/shop"
 Homepage = "https://smarttasks.cloud"
 Standard = "https://iaiso.org"
 Repository = "https://github.com/SmartTasksOrg/sf-smarthardwareguard"
