@@ -45,6 +45,23 @@ contained whether or not it cooperates. New here? Start with the [IAIso framewor
 for the model, then pick the system above that matches your angle. Full list: [SmartTasksOrg on GitHub](https://github.com/SmartTasksOrg).
 <!-- /smarttasks-finder -->
 
+<!-- smarttasks-stackmap -->
+## ðŸ§± Where this fits in the stack
+
+Position of **sf-smarthardwareguard** in the SmartTasks / IAIso dependency graph, derived from the repos' own manifests. Full map: [dependency & link matrix](https://github.com/SmartTasksOrg/IAISO/blob/main/IAIso/DEPENDENCY_MATRIX.md).
+
+**Supporting repos it depends on (upstream):** [IAISO](https://github.com/SmartTasksOrg/IAISO)
+
+**Dependent repos that build on it (downstream):** none declared yet.
+
+```mermaid
+flowchart TD
+  IAISO([IAISO]) --> sf_smarthardwareguard
+  sf_smarthardwareguard([sf-smarthardwareguard]):::self
+  classDef self fill:#0b6,stroke:#073,color:#fff;
+```
+<!-- /smarttasks-stackmap -->
+
 ## 🔎 Symptoms you may be seeing
 
 - You **can't tell a real agent from an impostor** — both present the same kind of token.
